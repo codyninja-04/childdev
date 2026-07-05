@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background-color: #FFF7F0;
+  color: #1F2937;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Small set of shared building blocks so the pages stay tidy and consistent. */
+@layer components {
+  .card {
+    @apply rounded-2xl bg-surface border border-border shadow-card;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-dark;
+  }
+  .btn-ghost {
+    @apply btn bg-white text-ink border border-border hover:bg-background;
+  }
+  .btn-soft {
+    @apply btn bg-primary/10 text-primary-dark hover:bg-primary/15;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-border bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint outline-none focus:border-primary focus:ring-2 focus:ring-primary/20;
+  }
+  .label {
+    @apply block text-sm font-medium text-ink-soft mb-1.5;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+}
+
+/* Keep long text readable inside the Q&A answers. */
+.prose-answer p {
+  margin-bottom: 0.85rem;
+  line-height: 1.65;
+}
+.prose-answer p:last-child {
+  margin-bottom: 0;
+}
